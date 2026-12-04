@@ -56,6 +56,7 @@ jobs:
           for app in customer business admin; do
             mkdir -p _site/$app
             cp -r apps/$app/index.html apps/$app/css apps/$app/js _site/$app/
+            if [ -d apps/$app/vendor ]; then cp -r apps/$app/vendor _site/$app/; fi
           done
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

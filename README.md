@@ -10,7 +10,7 @@ Relio is a marketplace and operating system for service businesses. This is the 
 apps/
   website/   Next.js 14. Public website, from the design in
              prototype/website.html, plus contact and the demo.          :3000
-  customer/  Customer app, from the design: discovery and the map,
+  customer/  Customer app, from the design: discovery with a live map,
              booking, bookings, quotes, providers, payments, support.    :3001
   business/  Business app, from the design: rota, bookings, quality,
              disputes, pricing, payroll, finance, listings, demand map,

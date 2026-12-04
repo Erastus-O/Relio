@@ -3,7 +3,7 @@ const app=document.getElementById('app');
 function render(){try{tphSeed()}catch(_){}
   S.surface=APP_SURFACE;
   NOTICE_DAYS=(S.settings&&S.settings.noticeDays)||7;syncPricing();authInit();setInit();applyTheme();if(S.mkt)pmMigrate();
-  app.innerHTML=`${renderBar()}<main id="main">${!S.auth.customer?renderAuth('customer'):renderCustomer()}</main>${S.modal?renderModal():''}`;
+  app.innerHTML=`${renderBar()}<main id="main">${!S.auth.customer?renderAuth('customer'):renderCustomer()}</main>${S.modal?renderModal():''}`;if(typeof RelioMap!=="undefined")RelioMap.afterRender();
   if(S.modal&&S.modal.type==='mktBook')pmLive();
   save();
 }

@@ -80,7 +80,7 @@ function provOf(l){return S.mkt.prov[l.prov]}
 function ffZones(){return [...S.settings.zones,...((S.pricing.area||{}).outer||[]).map(o=>o.d)]}
 function covDistricts(l){if(l.cov.type==='ff')return ffZones();if(l.cov.type==='districts')return l.cov.d;return null}
 function baseXY(l){const b=provOf(l).base;return b?DXY[b.d]:null}
-function eligibleAt(l,loc){if(l.mode==='online')return true;const d=nearestDistrict(loc);
+function eligibleAt(l,loc){if(l.mode==='online')return true;if(loc.out)return false;const d=nearestDistrict(loc);
   if(l.cov.ex&&l.cov.ex.includes(d))return false;
   if(l.cov.type==='ff'||l.cov.type==='districts')return covDistricts(l).includes(d);
   const b=baseXY(l);if(!b)return false;return dist2(b,loc)<=l.cov.km}
