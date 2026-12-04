@@ -1794,3 +1794,7 @@ table.t tr:last-child td{border-bottom:0}
 .pp-pick{cursor:pointer;position:relative}
 .pp-pick:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .pp-who{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+
+/* Relio logo in the top bar */
+.brand-logo{display:block;height:36px;width:auto;flex:none;border-radius:8px}
+.brand > div:has(> span:only-child){border-left:1px solid var(--line);padding-left:10px}

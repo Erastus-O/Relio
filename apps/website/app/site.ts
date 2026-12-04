@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import photo5 from "../site/img/photo-5.jpg";
+import logo from "../site/img/relio-logo.png";
 import { URLS } from "./urls";
 
 /**
@@ -28,6 +29,7 @@ export function siteMarkup(): string {
   html = swap(html, /href="platform-prototype\.html" target="_blank" rel="noopener">(List your business →|Get started|Start 30-day trial)/g, `href="${URLS.business}">$1`);
   html = swap(html, `<a href="#top">Contact</a>`, `<a href="${URLS.contact}">Contact</a>`);
   html = swap(html, `href="#top">Talk to sales`, `href="${URLS.contact}">Talk to sales`);
+  html = swap(html, `<i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 20V9l5-5 5 5v11"/><path d="M10 14l1.5 1.5L15 12"/></svg></i>Relio`, `<img class="logo-img" src="${logo.src}" alt="Relio" width="86" height="32">`);
   html = swap(html, `src="/img/photo-5.jpg"`, `src="${photo5.src}"`);
   if (html.includes("platform-prototype.html")) throw new Error("Website design has a link to platform-prototype.html that isn't mapped to an app");
   return html;
