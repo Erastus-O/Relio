@@ -17,6 +17,8 @@ model User {
   email      String   @unique
   name       String?
   phone      String?
+  /// Profile photo, a square JPEG/PNG/WebP in storage (see POST /me/avatar).
+  avatarKey  String?
   createdAt  DateTime @default(now())
   memberships BusinessMember[]
   customer   Customer?

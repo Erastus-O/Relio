@@ -8,7 +8,8 @@ export const files = Router();
 
 /**
  * Serves an uploaded file to people allowed to see it: the customer who booked,
- * members of the business, pros allocated to the visit, and admins.
+ * members of the business, pros allocated to the visit, and admins. Profile photos can be
+ * loaded by anyone signed in.
  */
 files.get("/files/*", requireAuth, h(async (req, res) => {
   const key = (req.params as Record<string, string>)[0];
@@ -29,5 +30,7 @@ files.get("/files/*", requireAuth, h(async (req, res) => {
     if (!ok) throw forbidden();
     return res.sendFile(filePath(key));
   }
+  // Profile photos are shown to the people someone works with, so any signed-in person may load one.
+  if (await db.user.findFirst({ where: { avatarKey: key }, select: { id: true } })) return res.sendFile(filePath(key));
   throw notFound("That file");
 }));

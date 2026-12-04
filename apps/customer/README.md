@@ -15,7 +15,7 @@ The customer side of the Relio, exactly as designed: discover and book local ser
 | My providers | The businesses you use, each seeing only its own work with you |
 | Invoices and payments | Receipts and invoices by provider |
 | Concerns | Raise a concern about a booking and follow it to a resolution |
-| Account | Your details, places and preferences |
+| Account | Your details and profile photo, places and preferences |
 
 ## Run it
 

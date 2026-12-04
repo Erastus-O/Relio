@@ -42,3 +42,12 @@ export function filePath(key: string) {
   if (!full.startsWith(path.resolve(env.uploadDir))) throw new HttpError(400, "Invalid file.");
   return full;
 }
+
+/** Deletes a stored file. Missing files are ignored. */
+export async function removeUpload(key: string) {
+  try {
+    await fs.unlink(filePath(key));
+  } catch {
+    /* already gone */
+  }
+}

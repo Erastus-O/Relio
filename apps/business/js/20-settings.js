@@ -68,6 +68,7 @@ function setPersonal(){
   const head=`<div class="set-h"><h2>Personal settings</h2><p class="muted">Your own Fenland Fresh staff account.</p></div>${setSeg('personal',[['profile','Profile'],['security','Sign-in and security']])}`;
   if(sub==='profile')return `${head}
     <section class="card stack set-card"><h3>Profile</h3>
+      ${ppEditor(a.name||ME_BIZ)}
       <div class="set-grid2"><label class="f">Full name<input type="text" id="me-name" value="${esc(a.name||ME_BIZ)}" autocomplete="name"></label>
       <label class="f">Sign-in email<input type="email" value="${esc(a.email||'')}" readonly aria-readonly="true"></label></div>
       <dl class="kv small"><dt>Role</dt><dd><b>${ROLES.owner.name}</b> · ${esc(ROLES.owner.desc)}</dd><dt>Business</dt><dd>Fenland Fresh Cleaning</dd></dl>

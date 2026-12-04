@@ -23,7 +23,7 @@ The workspace for service businesses on the Relio, exactly as designed: rota, bo
 | | Training and development | Courses, records and refreshers |
 | Growth | Campaigns | Campaign list and the new campaign wizard |
 | | Integrations | Ads, email and review platforms |
-| Business | Settings | Business details, team and roles, notices, security and more |
+| Business | Settings | Your profile and profile photo, business details, team and roles, notices, security and more |
 | | Assistant | "Ask assistant" button on every page |
 
 ## Run it

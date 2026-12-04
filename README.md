@@ -96,6 +96,7 @@ The screens for all of these are in the customer, business and admin apps; this 
 | Payroll reports (weekly, monthly, tax year, CSV) | `GET /business/:id/payroll/report` |
 | Offers and campaigns | `routes/business.ts` (`/offers`, `/campaigns`, `/integrations`) |
 | Admin: overview, businesses, disputes, evidence after 5 days | `apps/api/src/routes/admin.ts` |
+| Profile photos (customers, business staff, pros) | `POST /me/avatar`, `DELETE /me/avatar`, `avatarUrl` on `GET /me`; screens in `apps/customer/js/49b-profile-photo.js`, `apps/business/js/54b-profile-photo.js`, `apps/pro/lib/avatar.tsx` |
 | Access to photos and documents | `apps/api/src/routes/files.ts` checks the customer, business members, allocated pros and admins |
 
 ## Deployment

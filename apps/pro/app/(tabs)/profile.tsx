@@ -4,6 +4,7 @@ import { router, useFocusEffect } from "expo-router";
 import { api } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { useTheme } from "@/lib/theme";
+import { ProfilePhoto } from "@/lib/avatar";
 import { Button, Card, ErrorText, H1, P, Pill } from "@/lib/ui";
 
 interface Doc { id: string; kind: string; type: string; uploadedAt: string; expiresOn: string | null; state: "valid" | "expiring" | "expired" | "lapsed" | "renewal_pending"; renewBy?: string; daysLeft?: number; renewal: { status: string; note: string | null } | null }
@@ -34,6 +35,7 @@ export default function Profile() {
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: 16, paddingTop: 56, gap: 14 }}>
       <H1>Profile</H1>
+      <ProfilePhoto fallbackName={s.email ?? ""} />
       <ErrorText>{err}</ErrorText>
       <Card>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: isOpen }} onPress={() => setOpen(!isOpen)} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
