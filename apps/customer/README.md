@@ -8,7 +8,7 @@ The customer side of the Relio, exactly as designed: discover and book local ser
 |---|---|
 | Sign in and sign up | Log in, create an account, forgotten password, keep me signed in |
 | Home | Greeting and next booking, search, categories, coming up, things that need your attention |
-| Find services | A ride-app style search: a "Get a service" panel (what, where, when) beside a live map with the businesses that cover the address, drive times, and pros moving nearby. Business profiles with portfolio and reviews, instant booking or quote requests |
+| Find services | Nearby businesses on a real, interactive map or list, filters, business profiles with portfolio and reviews, instant booking or quote requests |
 | Book | Service details, task checklist by room (untick or add your own), before photos and photo permission, property details, price shown up front, date and time, payment |
 | Bookings (or Sites and visits for business customers) | Upcoming and past bookings, visit reports with before and after photos for each task, approve extra work, rate the service |
 | Quotes | Quotes to accept and requests you've made |
@@ -41,7 +41,7 @@ The sign-in screen has a **Demo accounts** panel with a button to fill these in.
 ```
 index.html            loads the stylesheet and the scripts in order
 css/styles.css        the design's stylesheet (colours, type, components, light and dark)
-css/map.css           the Find services panel and map
+css/map.css           the map on Find services
 vendor/leaflet/       Leaflet 1.9.4, the map library (BSD-2-Clause)
 js/00-config.js       settings: demo or API mode, API address, map services
 js/00-data-store.js   the data layer: where the screens' data comes from and where changes go
@@ -57,25 +57,21 @@ How it works: every screen is a function that returns HTML from one state object
 
 ## The map on Find services
 
-`js/20b-customer-map.js` draws the map and connects it to the search. It uses free services that need no API key; their addresses are in `RELIO_CONFIG.map` in `js/00-config.js`:
+The Find services screen is the design's own; only the map behind the results is new. `js/20b-customer-map.js` draws it with Leaflet, using free services that need no API key. Their addresses are in `RELIO_CONFIG.map` in `js/00-config.js`:
 
 | What | Service | Used for |
 | --- | --- | --- |
 | Map tiles | CARTO Voyager (OpenStreetMap data) | the map itself |
-| Postcodes | postcodes.io | postcode suggestions and lookup; naming a dropped pin |
-| Addresses and places | Photon (OpenStreetMap) | address suggestions as you type |
-| Routes | OSRM | drive time and the route line from a business's base to the address |
+| Postcodes | postcodes.io | naming a dropped pin or your current location with the nearest postcode |
+| Routes | OSRM | drive time and the route line from the selected business's base to the service location |
 
-How it behaves:
+- You can drag and zoom the map. The map buttons (Service location, Current location, zoom, Search this area, Set service location here) work on it as before.
+- The black square is the service location. Drag it, or use **Drop a pin on the map**, to move it. **Use my location** asks the browser for your real location.
+- The businesses that cover the address are numbered pins, in the same order as the list. Select one to see its route and drive time. Businesses that keep their base private have no pin and no route.
+- A location more than 15 km from every pilot postcode area is outside coverage, so only online services show.
+- Lookups are cached in the page and only happen when the customer picks or moves something.
 
-- Type in **Service address or postcode** to get suggestions (arrow keys and Enter work). You can also use your current location (the browser asks first), drop a pin, or drag the black square on the map.
-- The businesses that cover the address appear as numbered pins, in the same order as the list. Select one to see its route and drive time. Businesses that keep their base private have no pin and no route.
-- Move the map to get **Search this area** or **Set service location here**.
-- Addresses more than 15 km from every pilot postcode area are outside coverage, so only online services show.
-- **Pros moving nearby**: in demo mode these are simulated on real roads. In API mode, set `map.liveFeed` to a WebSocket. The app sends `{"type":"watch","lat":…,"lng":…,"radiusKm":10,"category":"cleaning"}` and expects `{"type":"pros","pros":[{"id":"p1","lat":…,"lng":…,"heading":90}]}`. Send only pros near the address, without names, every few seconds. Updates stop when the map is off screen or the tab is hidden.
-- Lookups are cached in the page and only happen when the customer types, picks, or moves something.
-
-The free services have fair-use limits and are fine for a pilot. For production traffic, point `RELIO_CONFIG.map` at a paid or self-hosted provider (for example MapTiler, Mapbox, or your own tile and OSRM servers). Google Maps would need its own SDK and an API key restricted to your domain. If the map can't load, search still works from the address box.
+The free services have fair-use limits and are fine for a pilot. For production traffic, point `RELIO_CONFIG.map` at a paid or self-hosted provider (for example MapTiler, Mapbox, or your own tile and OSRM servers). Google Maps would need its own SDK and an API key restricted to your domain. If the map can't load, the results list still works.
 
 ## Connect it to the API
 
